@@ -250,7 +250,7 @@ Compute frequency and time-frequency domain connectivity measures.
 
 * **Directed Transfer Function (DTF)**
 
-       eegraph.connectivity.plv(path, window_size, bands, exclude=[None], threshold=0.3)
+       eegraph.connectivity.dtf(path, window_size, bands, exclude=[None], threshold=0.3)
 
     **Parameters:**
     *  `path`: **Required** | _str_
@@ -283,7 +283,7 @@ Compute frequency and time-frequency domain connectivity measures.
 
 * **Power Spectrum**
 
-       eegraph.connectivity.plv(path, window_size, bands, exclude=[None])
+       eegraph.connectivity.power_spectrum(path, window_size, bands, exclude=[None])
 
     **Parameters:**
     *  `path`: **Required** | _str_
@@ -314,7 +314,7 @@ Compute frequency and time-frequency domain connectivity measures.
 
 * **Spectral Entropy**
 
-       eegraph.connectivity.plv(path, window_size, bands, exclude=[None])
+       eegraph.connectivity.spectral_entropy(path, window_size, bands, exclude=[None])
 
     **Parameters:**
     *  `path`: **Required** | _str_
@@ -345,7 +345,7 @@ Compute frequency and time-frequency domain connectivity measures.
 
 * **Shannon Entropy**
 
-       eegraph.connectivity.plv(path, window_size, exclude=[None])
+       eegraph.connectivity.shannon_entropy(path, window_size, exclude=[None])
 
     **Parameters:**
     *  `path`: **Required** | _str_
