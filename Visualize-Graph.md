@@ -1,7 +1,7 @@
 Visualize a specific graph.
  
 
-`G.visualize(graph)`
+       G.visualize(graph)
 
 **Parameters:**
 
@@ -13,4 +13,5 @@ Visualize a specific graph.
 ***
 **Example:**
 
-`G.visualize(graphs[0])`
+       graphs, _ = G.modelate(window_size = 2, connectivity = 'pearson_correlation')
+       G.visualize(graphs[0])
