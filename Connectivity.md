@@ -1,370 +1,98 @@
-Compute frequency and time-frequency domain connectivity measures. 
+Compute frequency and time-frequency domain connectivity measures. The different available connectivity measures in EEGraph with the default parameters. 
+
+* Cross Correlation
+  * 'cross_correlation'
+    * Threshold = 0.5
+    * Does not require frequency bands. 
+* Pearson Correlation
+  * 'pearson_correlation'
+    * Threshold = 0.7
+    * Does not require frequency bands.
+* Squared Coherence
+  * 'squared_coherence'
+    * Threshold = 0.65
+    * Requires frequency bands.
+* Imaginary Coherence
+  * 'imag_coherence'
+    * Threshold = 0.4
+    * Requires frequency bands.
+* Corrected Cross Correlation
+  * 'corr_cross_correlation'
+    * Threshold = 0.3
+    * Does not require frequency bands.
+* Weighted Phase Lag Index (WPLI)
+  * 'wpli'
+    * Threshold = 0.45
+    * Requires frequency bands.
+* Phase Locking Value (PLV)
+  * 'plv'
+    * Threshold = 0.8
+    * Requires frequency bands.
+* Phase Lag Index (PLI)
+  * 'pli'
+    * Threshold = 0.1
+    * Does not require frequency bands.
+  * 'pli_bands'
+    * Threshold = 0.1
+    * Requires frequency bands.
+* Directed Transfer Function (DTF)
+  * 'dtf'
+    * Threshold = 0.3
+    * Requires frequency bands.
+* Power Spectrum
+  * 'power_spectrum'
+    * Threshold = includes the highest connectivity value channels (25%). Cant be modified. 
+    * Requires frequency bands.
+* Spectral Entropy
+  * 'spectral_entropy'
+    * Threshold = includes the highest connectivity value channels (25%). Cant be modified. 
+    * Requires frequency bands.
+* Shannon Entropy
+  * 'shannon_entropy'
+    * Threshold = includes the highest connectivity value channels (25%). Cant be modified. 
+    * Does not require frequency bands.
 ***
-* **Cross Correlation**
+     graphs, connectivity_matrix = G.modelate(window_size, connectivity, bands = [None], threshold = [None])
 
-       eegraph.connectivity.cross_correlation(path, window_size, exclude=[None], threshold=0.5)
 
-    **Parameters:**
-    *  `path`: **Required** | _str_
+   **Parameters:**
 
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
+   *  `window_size`: **Required** | _int_ or _list_
 
         Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
 
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
+   *  `connectivity`: **Required** | _str_
 
-        Channel names from the EGG to be excluded from the analysis.
+        Connectivity measure to compute. 
 
-    *  `threshold`: **Optional** - Default = 0.5 | _float_
+   *  `bands`: **Required** | _list_ of _str_
 
-        Threshold used to determine if an edge exists within two channels from the connectivity value.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-
-***
-
-* **Pearson Correlation**
-
-       eegraph.connectivity.pearson_correlation(path, window_size, exclude=[None], threshold=0.7)
-
-    **Parameters:**
-    *  `path`: **Required** | _str_
-
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
-
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
-
-        Channel names from the EGG to be excluded from the analysis.
-
-    *  `threshold`: **Optional** - Default = 0.7 | _float_
-
-        Threshold used to determine if an edge exists within two channels from the connectivity value.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-
-***
-* **Squared Coherence**
-
-       eegraph.connectivity.squared_coherence(path, window_size, bands, exclude=[None], threshold=0.65)
-
-    **Parameters:**
-    *  `path`: **Required** | _str_
-
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
-
-    *  `bands`: **Required** | _list_ of _str_
-
+        It is only required if connectivity measure needs it.
         Desired frequency bands to be used in the analysis, e.g. ['delta','theta','alpha','beta','gamma']. 
 
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
 
-        Channel names from the EGG to be excluded from the analysis.
+   *  `threshold`: **Optional** - Default = Specific to Connectivity Measure | _float_
 
-    *  `threshold`: **Optional** - Default = 0.65 | _float_
+        User specific threshold used to determine if an edge exists within two channels from the connectivity value. Except for 'power_spectrum', 'spectral_entropy' and 'shannon_entropy'.
 
-        Threshold used to determine if an edge exists within two channels from the connectivity value.
+   **Returns:**
 
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-***
-* **Imaginary part of Coherence**
-
-       eegraph.connectivity.imag_coherence(path, window_size, bands, exclude=[None], threshold=0.4)
-
-    **Parameters:**
-    *  `path`: **Required** | _str_
-
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
-
-    *  `bands`: **Required** | _list_ of _str_
-
-        Desired frequency bands to be used in the analysis, e.g. ['delta','theta','alpha','beta','gamma']. 
-
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
-
-        Channel names from the EGG to be excluded from the analysis.
-
-    *  `threshold`: **Optional** - Default = 0.4 | _float_
-
-        Threshold used to determine if an edge exists within two channels from the connectivity value.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
+   *  `graphs`: _NetworkX graph-like object_
 
         NetworkX resulting graphs. 
 
-***
-* **Corrected Cross Correlation**
+   *  `connectivity_matrix`: _numpy.ndarray (G x N x N)_
 
-       eegraph.connectivity.corr_cross_correlation(path, window_size, exclude=[None], threshold=0.3)
+        Connectivity matrices from resulting graphs. G is the number of graphs and N is the number of channels. 
+***  
+**Example without Frequency Bands:**
 
-    **Parameters:**
-    *  `path`: **Required** | _str_
+       G = eegraph.Graph()
+       G.load_data(path= "espasmo1.edf", exclude = ['EEG TAntI1-TAntI', 'EEG TAntD1-TAntD', 'EEG EKG1-EKG2'])`
+       graphs, connectivity_matrix = G.modelate(window_size = 2, connectivity = 'pearson_correlation')
 
-        Path to the EEG file. 
+**Example with Frequency Bands:**
 
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
-
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
-
-        Channel names from the EGG to be excluded from the analysis.
-
-    *  `threshold`: **Optional** - Default = 0.3 | _float_
-
-        Threshold used to determine if an edge exists within two channels from the connectivity value.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-
-***
-
-* **Weighted Phase Lag Index (WPLI)**
-
-       eegraph.connectivity.wpli(path, window_size, bands, exclude=[None], threshold=0.45)
-
-    **Parameters:**
-    *  `path`: **Required** | _str_
-
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
-
-    *  `bands`: **Required** | _list_ of _str_
-
-        Desired frequency bands to be used in the analysis, e.g. ['delta','theta','alpha','beta','gamma']. 
-
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
-
-        Channel names from the EGG to be excluded from the analysis.
-
-    *  `threshold`: **Optional** - Default = 0.45 | _float_
-
-        Threshold used to determine if an edge exists within two channels from the connectivity value.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-
-***
-
-* **Phase Lag Index (PLI)**
-
-       eegraph.connectivity.pli(path, window_size, bands, exclude=[None], threshold=0.1)
-
-    **Parameters:**
-    *  `path`: **Required** | _str_
-
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
-
-    *  `bands`: **Required** | _list_ of _str_
-
-        Desired frequency bands to be used in the analysis, e.g. ['delta','theta','alpha','beta','gamma']. 
-
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
-
-        Channel names from the EGG to be excluded from the analysis.
-
-    *  `threshold`: **Optional** - Default = 0.1 | _float_
-
-        Threshold used to determine if an edge exists within two channels from the connectivity value.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-
-***
-
-* **Phase Locking Value (PLV)**
-
-       eegraph.connectivity.plv(path, window_size, bands, exclude=[None], threshold=0.8)
-
-    **Parameters:**
-    *  `path`: **Required** | _str_
-
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
-
-    *  `bands`: **Required** | _list_ of _str_
-
-        Desired frequency bands to be used in the analysis, e.g. ['delta','theta','alpha','beta','gamma']. 
-
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
-
-        Channel names from the EGG to be excluded from the analysis.
-
-    *  `threshold`: **Optional** - Default = 0.8 | _float_
-
-        Threshold used to determine if an edge exists within two channels from the connectivity value.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-
-***
-
-* **Directed Transfer Function (DTF)**
-
-       eegraph.connectivity.dtf(path, window_size, bands, exclude=[None], threshold=0.3)
-
-    **Parameters:**
-    *  `path`: **Required** | _str_
-
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
-
-    *  `bands`: **Required** | _list_ of _str_
-
-        Desired frequency bands to be used in the analysis, e.g. ['delta','theta','alpha','beta','gamma']. 
-
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
-
-        Channel names from the EGG to be excluded from the analysis.
-
-    *  `threshold`: **Optional** - Default = 0.3 | _float_
-
-        Threshold used to determine if an edge exists within two channels from the connectivity value.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-
-***
-
-* **Power Spectrum**
-
-       eegraph.connectivity.power_spectrum(path, window_size, bands, exclude=[None])
-
-    **Parameters:**
-    *  `path`: **Required** | _str_
-
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
-
-    *  `bands`: **Required** | _list_ of _str_
-
-        Desired frequency bands to be used in the analysis, e.g. ['delta','theta','alpha','beta','gamma']. 
-
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
-
-        Channel names from the EGG to be excluded from the analysis.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-
-    Notes: Threshold is calculated to include the highest connectivity value channels (25%). 
-
-***
-
-* **Spectral Entropy**
-
-       eegraph.connectivity.spectral_entropy(path, window_size, bands, exclude=[None])
-
-    **Parameters:**
-    *  `path`: **Required** | _str_
-
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
-
-    *  `bands`: **Required** | _list_ of _str_
-
-        Desired frequency bands to be used in the analysis, e.g. ['delta','theta','alpha','beta','gamma']. 
-
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
-
-        Channel names from the EGG to be excluded from the analysis.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-
-    Notes: Threshold is calculated to include the highest connectivity value channels (25%).  
-
-***
-
-* **Shannon Entropy**
-
-       eegraph.connectivity.shannon_entropy(path, window_size, exclude=[None])
-
-    **Parameters:**
-    *  `path`: **Required** | _str_
-
-        Path to the EEG file. 
-
-    *  `window_size`: **Required** | _int_ or _list_
-
-        Desired window size, can be an _integer_, e.g.(2) or time intervals, e.g. [0,2]. 
- 
-
-    *  `exclude`: **Optional** - Default = [None] | _list_ of _str_
-
-        Channel names from the EGG to be excluded from the analysis.
-
-    **Returns:**
-
-    *  `graphs`: _NetworkX graph-like object_
-
-        NetworkX resulting graphs. 
-
-    Notes: Threshold is calculated to include the highest connectivity value channels (25%).  
+       G = eegraph.Graph()
+       G.load_data(path= "espasmo1.edf", exclude = ['EEG TAntI1-TAntI', 'EEG TAntD1-TAntD', 'EEG EKG1-EKG2'])`
+       graphs, connectivity_matrix = G.modelate(window_size = 2, connectivity = 'squared_coherence', bands = ['delta','theta','alpha'])
