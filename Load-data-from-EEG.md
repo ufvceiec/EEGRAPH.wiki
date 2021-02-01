@@ -27,4 +27,5 @@ The different supported EEG file formats by EEGraph. The importing methods used 
 ***
 **Example:**
 
+       G = eegraph.Graph()
        G.load_data(path= "espasmo1.edf", exclude = ['EEG TAntI1-TAntI', 'EEG TAntD1-TAntD', 'EEG EKG1-EKG2'])`
