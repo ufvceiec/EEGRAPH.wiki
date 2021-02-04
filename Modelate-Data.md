@@ -78,9 +78,9 @@ Compute frequency and time-frequency domain connectivity measures. The different
 
    **Returns:**
 
-   *  `graphs`: _dict_ of _NetworkX graph-like object_
+   *  `graphs`: _dict_ of _NetworkX graph-like objects_
 
-        NetworkX resulting graphs. 
+        Dictionary containing all the generated NetworkX graphs. 
 
    *  `connectivity_matrix`: _numpy.ndarray (G x N x N)_
 
