@@ -1,5 +1,6 @@
-Compute frequency and time-frequency domain connectivity measures. The different available connectivity measures in EEGraph with the default parameters. 
+Compute frequency and time-frequency domain connectivity measures. The different available connectivity measures in EEGraph with their default parameters. 
 
+**Connectivity Measures:**
 * Cross Correlation
   * 'cross_correlation'
     * Threshold = 0.5
@@ -63,7 +64,7 @@ Compute frequency and time-frequency domain connectivity measures. The different
 
    *  `connectivity`: **Required** | _str_
 
-        Connectivity measure to compute. 
+        Connectivity measure to compute. One of the listed in the section above.
 
    *  `bands`: **Required** | _list_ of _str_
 
@@ -77,7 +78,7 @@ Compute frequency and time-frequency domain connectivity measures. The different
 
    **Returns:**
 
-   *  `graphs`: _NetworkX graph-like object_
+   *  `graphs`: _dict_ of _NetworkX graph-like object_
 
         NetworkX resulting graphs. 
 
