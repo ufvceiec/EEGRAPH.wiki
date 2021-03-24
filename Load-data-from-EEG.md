@@ -16,7 +16,7 @@ Channel labels can now be imported from an electrode montage file. Sometimes EEG
 e.g. channel names ['Channel 1', 'Channel 2', 'Channel 3', 'Channel 4'...etc]
 
 A path can be specified to a electrode montage set, where at least two columns are needed.
-* Column with the channel names or numbers.
+* Column with the channel names or numbers in the original EEG.
 * Column with the electrode names for the corresponding channel. 
 
 Once its loaded the channel labels will be updated.
