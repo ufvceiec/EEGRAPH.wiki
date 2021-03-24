@@ -11,7 +11,20 @@ The different supported EEG file formats by EEGraph. The importing methods used 
 * eXimia | .nxe
 ***
 
-       G.load_data(path, exclude = [None])
+Channel labels can now be imported from an electrode montage file. Sometimes EEG files don´t have the electrode name set as the channel label. 
+
+e.g. channel names ['Channel 1', 'Channel 2', 'Channel 3', 'Channel 4'...etc]
+
+A path can be specified to a electrode montage set, where at least two columns are need.
+*Column with the channel names or numbers.
+*Column with the electrode names for the corresponding channel. 
+
+Once its loaded the channel labels will be updated.
+
+e.g. channel names ['Fp1', 'Fp2', 'AF7', 'AF3'...etc]
+
+***
+       G.load_data(path, exclude = [None], ,  electrode_montage_path = None)
 
 **Parameters:**
 
@@ -23,9 +36,13 @@ The different supported EEG file formats by EEGraph. The importing methods used 
 
     Channel names from the EGG to be excluded from the analysis.
 
+*  `electrode_montage_path`: **Optional** - Default = None | _str_
+
+    Path to the electrode montage file.
+
     
 ***
 **Example:**
 
        G = eegraph.Graph()
-       G.load_data(path= "espasmo1.edf", exclude = ['EEG TAntI1-TAntI', 'EEG TAntD1-TAntD', 'EEG EKG1-EKG2'])`
+       G.load_data(path= "espasmo1.edf", exclude = ['EEG TAntI1-TAntI', 'EEG TAntD1-TAntD', 'EEG EKG1-EKG2'], electrode_montage_path = 'electrodemontage.set.ced')
