@@ -10,14 +10,14 @@ The different supported EEG file formats by EEGraph. The importing methods used 
 * EGI MFF format | .mff
 * eXimia | .nxe
 ***
-
+#### Electrode Montage Set
 Channel labels can now be imported from an electrode montage file. Sometimes EEG files don´t have the electrode name set as the channel label. 
 
 e.g. channel names ['Channel 1', 'Channel 2', 'Channel 3', 'Channel 4'...etc]
 
 A path can be specified to a electrode montage set, where at least two columns are need.
-*Column with the channel names or numbers.
-*Column with the electrode names for the corresponding channel. 
+* Column with the channel names or numbers.
+* Column with the electrode names for the corresponding channel. 
 
 Once its loaded the channel labels will be updated.
 
