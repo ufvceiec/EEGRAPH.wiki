@@ -1,13 +1,23 @@
 Visualize a specific graph.
  
 
-       G.visualize(graph)
+       G.visualize(graph, name)
 
 **Parameters:**
 
 *  `graph`: **Required** | _NetworkX graph-like object_
 
     NetworkX graph to visualize. 
+
+*  `name`: **Required** | _str_
+
+    String with the name of the output generated file. 
+
+ **Returns:**
+
+*  `plot`: _html_ 
+
+    Output html file with the corresponding plot.  
 
     
 ***
