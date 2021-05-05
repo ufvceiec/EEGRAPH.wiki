@@ -42,15 +42,15 @@ Compute frequency and time-frequency domain connectivity measures. The different
     * Requires frequency bands.
 * Power Spectrum
   * 'power_spectrum'
-    * Threshold = includes the highest connectivity value channels (25%). Cant be modified. 
+    * Threshold = includes the percentage highest connectivity value channels (default 0.25=25%). 
     * Requires frequency bands.
 * Spectral Entropy
   * 'spectral_entropy'
-    * Threshold = includes the highest connectivity value channels (25%). Cant be modified. 
+    * Threshold = includes the percentage highest connectivity value channels (default 0.25=25%). 
     * Requires frequency bands.
 * Shannon Entropy
   * 'shannon_entropy'
-    * Threshold = includes the highest connectivity value channels (25%). Cant be modified. 
+    * Threshold = includes the percentage highest connectivity value channels (default 0.25=25%). 
     * Does not require frequency bands.
 ***
      graphs, connectivity_matrix = G.modelate(window_size, connectivity, bands = [None], threshold = [None])
