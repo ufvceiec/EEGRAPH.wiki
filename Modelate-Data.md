@@ -19,7 +19,7 @@ Compute frequency and time-frequency domain connectivity measures. The different
     * Requires frequency bands.
 * Corrected Cross Correlation
   * 'corr_cross_correlation'
-    * Threshold = 0.3
+    * Threshold = 0.1
     * Does not require frequency bands.
 * Weighted Phase Lag Index (WPLI)
   * 'wpli'
