@@ -24,7 +24,7 @@ Once its loaded the channel labels will be updated.
 e.g. channel names ['Fp1', 'Fp2', 'AF7', 'AF3'...etc]
 
 ***
-       G.load_data(path, exclude = [None], ,  electrode_montage_path = None)
+       G.load_data(path, exclude = [None], electrode_montage_path = None)
 
 **Parameters:**
 
