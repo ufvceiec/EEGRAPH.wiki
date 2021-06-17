@@ -45,4 +45,4 @@ e.g. channel names ['Fp1', 'Fp2', 'AF7', 'AF3'...etc]
 **Example:**
 
        G = eegraph.Graph()
-       G.load_data(path= "espasmo1.edf", exclude = ['EEG TAntI1-TAntI', 'EEG TAntD1-TAntD', 'EEG EKG1-EKG2'], electrode_montage_path = 'electrodemontage.set.ced')
+       G.load_data(path= "eeg_sample_1.edf", exclude = ['EEG TAntI1-TAntI', 'EEG TAntD1-TAntD', 'EEG EKG1-EKG2'], electrode_montage_path = 'electrodemontage.set.ced')
