@@ -74,7 +74,7 @@ Compute frequency and time-frequency domain connectivity measures. The different
 
    *  `threshold`: **Optional** - Default = Specific to Connectivity Measure | _float_
 
-        User specific threshold used to determine if an edge exists within two channels from the connectivity value. Except for 'power_spectrum', 'spectral_entropy' and 'shannon_entropy'.
+        User specific threshold used to determine if an edge exists within two channels from the connectivity value.
 
    **Returns:**
 
